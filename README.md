@@ -6,7 +6,7 @@
 
 # Easy Time
 
-Tired of getting help performing math with time?  Look no further.  This Template extension for home assistant makes time easy calculations easy!
+Tired of getting help performing math with time?  Look no further.  This Template extension for home assistant makes time calculations easy!
 
 # Installation
 
@@ -39,13 +39,14 @@ The current supported languages are:
 
 # Time Macros
 
-## `clock(time_format)`
+## `clock(fmat=None, language=None)`
 
 A simple clock's time.  Using `clock()` without arguments will use your languages settings.
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-time_format| str | - | `'12-hr'` | (Optional) `'12-hr'`, `'24-hr'`
+fmat| str or None | `None` | `'12-hr'` | (Optional) `'12-hr'`, `'24-hr'`.
+language| string or None | `None` | `'en'` | (Optional) Override the default language.
 
 Format | Output
 :-:|:-:
@@ -84,7 +85,7 @@ hour| int | - | `1` | (Optional) Hour of the day.
 
 Looking for times in the future or the past in your language?  Look no further.  These easy macros will pave the way to the future...
 
-Also, please check out [Relative-Time-Plus](https://github.com/TheFes/relative-time-plus) by TheFes.  It has differnt options for relative time, and it's more flexible than `easy_custom_time`.
+Also, please check out [Relative-Time-Plus](https://github.com/TheFes/relative-time-plus) by TheFes.  It has different options for relative time, and it's more flexible than `easy_custom_time`.
 
 ## `easy_time(entity_id_or_time)`
 
@@ -92,7 +93,7 @@ Also, please check out [Relative-Time-Plus](https://github.com/TheFes/relative-t
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
+uptime| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
 attribute| str or None | No | `None` | (Optional) attribute to extract the desired time from.
 language| string | set by user | `'en'` | (Optional) Override the default language.
 utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
@@ -131,7 +132,7 @@ floor | boolean |  `False` | `True` | (Optional) The time will chop the value in
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
+uptime| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
 attribute| str or None | No | `None` | (Optional) attribute to extract the desired time from.
 language| string | set by user | `'en'` | (Optional) Override the default language.
 utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
@@ -226,9 +227,9 @@ floor | boolean |  `False` | `True` | (Optional) The time will chop the value in
 
 {# Calendars - start time #}
 {# By default, easy_time macros assumes you'd like the start time #}
-{{ easy_relative_time('calendar.my_events', 'hour, minute') }}
+{{ easy_relative_time('calendar.my_events') }}
 {# Calendars - end time #}
-{{ easy_relative_time('calendar.my_events', 'end_time', 'hour, minute') }}
+{{ easy_relative_time('calendar.my_events', 'end_time') }}
 
 {# Overriding language or utc entity attribute #}
 {{ easy_relative_time("2023-04-07 00:00:00", None, 'en', True) }}
@@ -321,13 +322,13 @@ These macros create times or phrases between 2 inputs.
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
-entity_id_or_time2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
-attr1| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time1
-attr2| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time2
+t1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
+t2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
+attr1| str or None | No | `None` | (Optional) attribute to extract from t1
+attr2| str or None | No | `None` | (Optional) attribute to extract from t2
 language| string | set by user | `'en'` | (Optional) Override the default language.
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc1| boolean | `False` | `True` | (Optional) If your `t1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc2| boolean | `False` | `True` | (Optional) If your `t2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
 max_period| string | `'year'` | '`hour`'| (Optional) Truncate the maximum significant period.  Available options: `year`, `week`, `day`, `hour`, `minute` and `second`
 short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g. `12hr 50min`.
 floor | boolean |  `False` | `True` | (Optional) The time will chop the value instead of rounding.  E.g.  If the duration is 10.6 minutes, the output will be `10 Minutes` instead of `11 minutes`.
@@ -342,7 +343,7 @@ floor | boolean |  `False` | `True` | (Optional) The time will chop the value in
 
 {# Calendars - start time #}
 {# By default, easy_time_between macros assumes you'd like the start time #}
-{{ easy_time_between('calendar.my_events', 'calendar.my_orther_events') }}
+{{ easy_time_between('calendar.my_events', 'calendar.my_other_events') }}
 {# Calendars - end time #}
 {{ easy_time_between('calendar.my_events', 'calendar.my_events', 'end_time', 'end_time') }}
 {{ easy_time_between('calendar.my_events', 'calendar.my_events', attr1='end_time', attr2='end_time') }}
@@ -350,7 +351,7 @@ floor | boolean |  `False` | `True` | (Optional) The time will chop the value in
 {{ easy_time_between('calendar.my_events', 'calendar.my_events', attr2='end_time') }}
 
 {# Overriding language or utc entity attribute #}
-{{ easy_time_between("2023-04-07 00:00:00", now(), language='en', utc=True) }}
+{{ easy_time_between("2023-04-07 00:00:00", now(), language='en', utc1=True) }}
 ```
 
 ## `big_time_between(entity_id_or_time1, entity_id_or_time2)`
@@ -359,13 +360,13 @@ floor | boolean |  `False` | `True` | (Optional) The time will chop the value in
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
-entity_id_or_time2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
-attr1| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time1
-attr2| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time2
+t1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
+t2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
+attr1| str or None | No | `None` | (Optional) attribute to extract from t1
+attr2| str or None | No | `None` | (Optional) attribute to extract from t2
 language| string | set by user | `'en'` | (Optional) Override the default language.
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc1| boolean | `False` | `True` | (Optional) If your `t1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc2| boolean | `False` | `True` | (Optional) If your `t2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
 max_period| string | `'year'` | '`hour`'| (Optional) Truncate the maximum significant period.  Available options: `year`, `week`, `day`, `hour`, `minute` and `second`
 short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g. `12hr 50min`.
 
@@ -379,7 +380,7 @@ short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g
 
 {# Calendars - start time #}
 {# By default, big_time_between macros assumes you'd like the start time #}
-{{ big_time_between('calendar.my_events', 'calendar.my_orther_events') }}
+{{ big_time_between('calendar.my_events', 'calendar.my_other_events') }}
 {# Calendars - end time #}
 {{ big_time_between('calendar.my_events', 'calendar.my_events', 'end_time', 'end_time') }}
 {{ big_time_between('calendar.my_events', 'calendar.my_events', attr1='end_time', attr2='end_time') }}
@@ -387,7 +388,7 @@ short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g
 {{ big_time_between('calendar.my_events', 'calendar.my_events', attr2='end_time') }}
 
 {# Overriding language or utc entity attribute #}
-{{ big_time_between("2023-04-07 00:00:00", now(), language='en', utc=True) }}
+{{ big_time_between("2023-04-07 00:00:00", now(), language='en', utc1=True) }}
 ```
 
 ## `custom_time_between(entity_id_or_time, entity_id_or_time2, values)`
@@ -396,14 +397,14 @@ short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
-entity_id_or_time2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
+t1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
+t2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
 values | string | none | `'day, hour, minute'` | (Required) Options for displaying time.  Available options: `year`, `week`, `day`, `hour`, `minute` and `second`. 
-attr1| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time1
-attr2| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time2
+attr1| str or None | No | `None` | (Optional) attribute to extract from t1
+attr2| str or None | No | `None` | (Optional) attribute to extract from t2
 language| string | set by user | `'en'` | (Optional) Override the default language.
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc1| boolean | `False` | `True` | (Optional) If your `t1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc2| boolean | `False` | `True` | (Optional) If your `t2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
 short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g. `12hr 50min`.
 
 ### Examples
@@ -416,7 +417,7 @@ short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g
 
 {# Calendars - start time #}
 {# By default, custom_time_between macros assumes you'd like the start time #}
-{{ custom_time_between('calendar.my_events', 'calendar.my_orther_events', 'hour, minute') }}
+{{ custom_time_between('calendar.my_events', 'calendar.my_other_events', 'hour, minute') }}
 {# Calendars - end time #}
 {{ custom_time_between('calendar.my_events', 'calendar.my_events', 'hour, minute', 'end_time', 'end_time') }}
 {{ custom_time_between('calendar.my_events', 'calendar.my_events', 'hour, minute', attr1='end_time', attr2='end_time') }}
@@ -424,7 +425,7 @@ short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g
 {{ custom_time_between('calendar.my_events', 'calendar.my_events', 'hour, minute', attr2='end_time') }}
 
 {# Overriding language or utc entity attribute #}
-{{ custom_time_between("2023-04-07 00:00:00", now(), 'hour, minute', language='en', utc=True) }}
+{{ custom_time_between("2023-04-07 00:00:00", now(), 'hour, minute', language='en', utc1=True) }}
 ```
 
 ## `time_between(entity_id_or_time1, entity_id_or_time2)`
@@ -433,12 +434,12 @@ short | boolean | `False` | `True` | (Optional) Outputs abbreviated values.  E.g
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
-entity_id_or_time2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
-attr1| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time1
-attr2| str or None | No | `None` | (Optional) attribute to extract from entity_id_or_time2
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
-utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+t1| string, datetime, or entity_id | - | `'calendar.abc'` | (Required) The first entity_id, date string, or datetime object.
+t2| string, datetime, or entity_id | - | `'calendar.xyz'` | (Required) The second entity_id, date string, or datetime object.
+attr1| str or None | No | `None` | (Optional) attribute to extract from t1
+attr2| str or None | No | `None` | (Optional) attribute to extract from t2
+utc1| boolean | `False` | `True` | (Optional) If your `t1` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc2| boolean | `False` | `True` | (Optional) If your `t2` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
 
 ### Examples
 
@@ -450,7 +451,7 @@ utc1| boolean | `False` | `True` | (Optional) If your `entity_id_or_time2` argum
 
 {# Calendars - start time #}
 {# By default, easy_time_between macros assumes you'd like the start time #}
-{{ time_between('calendar.my_events', 'calendar.my_orther_events') }}
+{{ time_between('calendar.my_events', 'calendar.my_other_events') }}
 {# Calendars - end time #}
 {{ time_between('calendar.my_events', 'calendar.my_events', 'end_time', 'end_time') }}
 {{ time_between('calendar.my_events', 'calendar.my_events', attr1='end_time', attr2='end_time') }}
@@ -663,10 +664,9 @@ Output the number of days this month, or next month, or any month!
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
-attribute| str or None | No | `None` | (Optional) attribute to extract the desired time from.
-language| string | set by user | `'en'` | (Optional) Override the default language.
-utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+input| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
+attr| str or None | No | `None` | (Optional) attribute to extract the desired time from.
+utc| boolean | `False` | `True` | (Optional) If your `input` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
 
 ### Examples
 
@@ -681,11 +681,11 @@ utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not 
 
 {# Calendars - start time #}
 {# By default, easy_time macros assumes you'd like the start time #}
-{{ count_the_days('calendar.my_events') }}
+{{ count_the_days('calendar.my_events', None) }}
 {# Calendars - end time #}
 {{ count_the_days('calendar.my_events', 'end_time') }}
 
-{# Overriding language or utc entity attribute #}
+{# Overriding UTC handling #}
 {{ count_the_days("2023-04-07 00:00:00", utc=True) }}
 {{ count_the_days('calendar.my_events', 'end_time', True) }}
 {{ count_the_days('calendar.my_events', 'end_time', utc=True) }}
@@ -697,7 +697,7 @@ Ever wonder if you're falling behind or jumping ahead?  Want to be notified a we
 
 ## `next_dst()`
 
-Returns an iso formatted time string of the exact minute the next DST goes into affect.
+Returns an iso formatted time string of the exact minute the next DST goes into effect.
 
 ### Examples
 
@@ -720,7 +720,7 @@ Want a friendly phrase telling you whether you will gain or lose time?  `gain 1 
 
 {# Next daylight savings time #}
 {{ next_dst_phrase() }} 
-{{ next_dst_phrase() | as_datetime }} 
+{{ next_dst_phrase(language='en') }} 
 ```
 
 ## `days_until_dst()`
@@ -742,7 +742,7 @@ This outputs the number of days until the next DST.  Useful for notifications.  
 
 ## `month(month)`
 
-Outputs the current month in your langauge.  (Optional) Add the [month](https://github.com/Petro31/easy-time-jinja#arguments-for-each-macro) argument to get any translated month.  The `month` argument can also be a datetime object or entity_id.
+Outputs the current month in your language.  (Optional) Add the [month](https://github.com/Petro31/easy-time-jinja#date-arguments) argument to get any translated month.  The `month` argument can also be a datetime object or entity_id.
 
 ```jinja
 {% from 'easy_time.jinja' import month %}
@@ -759,7 +759,7 @@ Outputs the current month in your langauge.  (Optional) Add the [month](https://
 
 ## `weekday(weekday)`
 
-Outputs the current weekday in your langauge.  (Optional) Add the [weekday](https://github.com/Petro31/easy-time-jinja#date-arguments) argument to get any translated weekday.  The `weekday` argument can also be a datetime object or entity_id.
+Outputs the current weekday in your language.  (Optional) Add the [weekday](https://github.com/Petro31/easy-time-jinja#date-arguments) argument to get any translated weekday.  The `weekday` argument can also be a datetime object or entity_id.
 
 ```jinja
 {% from 'easy_time.jinja' import weekday %}
@@ -776,16 +776,16 @@ Outputs the current weekday in your langauge.  (Optional) Add the [weekday](http
 
 ## `hour(hour)`
 
-Outputs the current hour in your language.  (Optional) Add the [hour](https://github.com/Petro31/easy-time-jinja#date-arguments) argument to get any translated hour.  The `hour` argument can also be a datetime object or entity_id.
+Outputs the specified hour in your language. The required `hour` argument can be an integer, a datetime object or an entity ID. Pass `now()` for the current hour.
 
 ```jinja
-{% from 'easy_time.jinja' import weekday %}
+{% from 'easy_time.jinja' import hour %}
 
-{# current weekday #}
-{{ weekday() }}
+{# current hour #}
+{{ hour(now()) }}
 
-{# Monday #}
-{{ weekday(1) }}
+{# Noon #}
+{{ hour(12) }}
 ```
 
 # Voice
@@ -796,10 +796,10 @@ Outputs the current hour in your language.  (Optional) Add the [hour](https://gi
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
-attribute| str or None | No | `None` | (Optional) attribute to extract the desired time from.
+input| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
+attr| str or None | No | `None` | (Optional) attribute to extract the desired time from.
 language| string | set by user | `'en'` | (Optional) Override the default language.
-utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc| boolean | `False` | `True` | (Optional) If your `input` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
 
 ### Examples
 
@@ -814,12 +814,12 @@ utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not 
 
 {# Calendars - start time #}
 {# By default, easy_time macros assumes you'd like the start time #}
-{{ speak_the_days('calendar.my_events') }}
+{{ speak_the_days('calendar.my_events', None) }}
 {# Calendars - end time #}
 {{ speak_the_days('calendar.my_events', 'end_time') }}
 
 {# Overriding language or utc entity attribute #}
-{{ speak_the_days("2023-04-07 00:00:00", 'en', True) }}
+{{ speak_the_days("2023-04-07 00:00:00", None, 'en', True) }}
 {{ speak_the_days("2023-04-07 00:00:00", language='en', utc=True) }}
 {{ speak_the_days('calendar.my_events', 'end_time', 'en', True) }}
 {{ speak_the_days('calendar.my_events', 'end_time', language='en', utc=True) }}
@@ -831,10 +831,10 @@ utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not 
 
 Argument | Type | Default | Example | Description
 :-:|:-:|:-:|:-:|---
-entity_id_or_time| string, datetime, or entity_id | - | `'sensor.uptime'` | (Required) The entity_id, date string, or datetime object.
-attribute| str or None | No | `None` | (Optional) attribute to extract the desired time from.
+input| string, datetime, entity_id or None | `None` | `'sensor.uptime'` | (Optional; defaults to the current time) The entity_id, date string, or datetime object.
+attr| str or None | No | `None` | (Optional) attribute to extract the desired time from.
 language| string | set by user | `'en'` | (Optional) Override the default language.
-utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
+utc| boolean | `False` | `True` | (Optional) If your `input` argument does not have a timezone and you wish to treat it as a UTC timestamp, set this to True.  Otherwise the function assumes `Local` calculations.
 
 ### Examples
 
@@ -854,9 +854,9 @@ utc| boolean | `False` | `True` | (Optional) If your `uptime` argument does not 
 {{ clock_phrase('calendar.my_events', 'end_time') }}
 
 {# Overriding language or utc entity attribute #}
-{{ clock_phrase("2023-04-07 00:00:00", 'en', True) }}
+{{ clock_phrase("2023-04-07 00:00:00", None, True, 'en') }}
 {{ clock_phrase("2023-04-07 00:00:00", language='en', utc=True) }}
-{{ clock_phrase('calendar.my_events', 'end_time', 'en', True) }}
+{{ clock_phrase('calendar.my_events', 'end_time', True, 'en') }}
 {{ clock_phrase('calendar.my_events', 'end_time', language='en', utc=True) }}
 ```
 
