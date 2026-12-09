@@ -85,7 +85,7 @@ hour| int | - | `1` | (Optional) Hour of the day.
 
 Looking for times in the future or the past in your language?  Look no further.  These easy macros will pave the way to the future...
 
-Also, please check out [Relative-Time-Plus](https://github.com/TheFes/relative-time-plus) by TheFes.  It has different options for relative time, and it's more flexible than `custom_time`.
+Also, please check out [Relative-Time-Plus](https://github.com/TheFes/relative-time-plus) by TheFes.  It has different options for relative time, and it's more flexible than `easy_custom_time`.
 
 ## `easy_time(entity_id_or_time)`
 
